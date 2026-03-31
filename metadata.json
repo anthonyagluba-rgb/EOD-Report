@@ -1,0 +1,5 @@
+{
+  "name": "End-of-Day Report Generator",
+  "description": "Automated end-of-day reporting tool for teams to track tasks, file counts, and time spent.",
+  "requestFramePermissions": []
+}

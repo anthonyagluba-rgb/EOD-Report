@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The user's profile photo URL." },
+        "role": { "type": "string", "enum": ["admin", "agent"], "description": "The user's role in the application." },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "The last time the user logged in." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user account was created in the database." }
+      },
+      "required": ["uid", "email"]
+    },
+    "TaskEntry": {
+      "title": "Task Entry",
+      "description": "A single task entry logged by an agent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the entry." },
+        "userId": { "type": "string", "description": "The ID of the user who created the entry." },
+        "taskName": { "type": "string", "description": "The category or name of the task." },
+        "identifier": { "type": "string", "description": "A reference number or identifier for the task." },
+        "actionTaken": { "type": "string", "description": "A description of the work performed." },
+        "startTime": { "type": "string", "description": "The start time in HH:mm format." },
+        "endTime": { "type": "string", "description": "The end time in HH:mm format." },
+        "files": { "type": "integer", "description": "The number of files processed (usually 1)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the entry was created." }
+      },
+      "required": ["id", "userId", "taskName", "startTime", "endTime", "files", "createdAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "A client name stored for the dropdown.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the client." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the client was added." }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/users/{userId}/entries/{entryId}": {
+      "schema": "TaskEntry",
+      "description": "Task entries for a specific user."
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Global list of client names."
+    }
+  }
+}

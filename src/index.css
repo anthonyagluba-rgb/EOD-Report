@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Global Strategic Branding Colors */
+  --color-blue-50: #f0f7ff;
+  --color-blue-100: #e0efff;
+  --color-blue-200: #b8dbff;
+  --color-blue-300: #7abaff;
+  --color-blue-400: #3390ff;
+  --color-blue-500: #0070f3;
+  --color-blue-600: #005696; /* Official Global Strategic Blue */
+  --color-blue-700: #00447a;
+  --color-blue-800: #003763;
+  --color-blue-900: #002e52;
+  --color-blue-950: #001a30;
+}
